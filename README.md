@@ -21,7 +21,7 @@ Built with Next.js and TypeScript. Works with any OpenAI-compatible endpoint
 
 ## At a glance
 
-| | |
+| Area | Details |
 | --- | --- |
 | Technique catalog | 22 categories, 15 obfuscation wrappers, 6 output frames, stackable per probe |
 | Coverage map | OWASP Top 10 for LLM Applications (2025 numbering) |
