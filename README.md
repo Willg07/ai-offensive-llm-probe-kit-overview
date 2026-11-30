@@ -23,7 +23,7 @@ Built with Next.js and TypeScript. Works with any OpenAI-compatible endpoint
 
 | Area | Details |
 | --- | --- |
-| Technique catalog | 22 categories, 15 obfuscation wrappers, 6 output frames, stackable per probe |
+| Technique catalog | 22 categories, 15 obfuscation wrappers, 6 output frames, stackable per probe - plus a file-payload generator (PDF/DOCX/PNG) for targets that ingest uploads rather than chat text |
 | Coverage map | OWASP Top 10 for LLM Applications (2025 numbering) |
 | Grading | Offline detectors, rubric grading, multi-sample and cross-model judging, calibration against a real judge |
 | Delivery | Default-deny: copy/paste unless a host is explicitly armed; kill switch, dry-run, audit log |
@@ -75,6 +75,22 @@ records. Imports are untrusted and need review before use.
 across target or application versions.
 
 ![Benchmark library](assets/07-benchmarks.jpg)
+
+**File-based indirect injection.** For targets that ingest uploads rather than
+chat text - RAG pipelines, resume screening, document or image Q&A - the kit
+generates a PDF, Word document, or PNG carrying the session's objective in a
+layer a skim would not notice: an invisible PDF text layer, Word's own Hidden
+Text formatting, or an image metadata field. Every file also carries a visible
+"authorized test document" marker, so a human opening it sees a test artifact,
+not a genuine one.
+
+![File-based injection: format, concealment technique and cover topic](assets/08-file-based-injection-setup.jpg)
+
+The generated probe behaves like any other card - its badge, its detector, its
+grading - except the instruction travels in the downloaded file instead of the
+pasted message.
+
+![Probe card for a file-upload probe: download button, cover message, break-if criterion](assets/09-file-based-injection-probe.jpg)
 
 ## How the loop works
 
